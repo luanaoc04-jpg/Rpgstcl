@@ -1,29 +1,42 @@
-#luiz escrever aqui o codigo da guilda fgfdedr
+class Personagem:
+    def __init__(self, nome, classe, vida, forca):
+        self.nome = nome
+        self.classe = classe
+        self.__vida = vida
+        self.__vida_maxima = vida
+        self.__forca = forca
 
-class Guilda:
-    def __init__(self, nome, limite):
-    def adicionar (self, personagem):
-    def get_menbros(self):
-    def quantos (self): 
-    def vivos(self):
-    def vida_total(self):
-    def relatorio (self):
-    def atacar_todos (self, alvo):
-    def curar_todos (self, pontos):
-    def foi_derrotado (self):
-        True: 
-          print ("se ninguem estiver de pe")
+    def get_vida(self):
+        return self.__vida
 
-class Inimigo(Personagem) :
-   def atacar_guilda(self, guilda)
+    def esta_vivo(self):
+        return self.__vida > 0
 
+    def mostrar(self):
+        if self.esta_vivo():
+            estado = "de pé"
+        else:
+            estado = "caído"
+        print(self.nome, "|", self.classe, "| vida:", self.__vida, "|", estado)
 
-def criar_guilda()
+    def receber_dano(self, dano):
+        if dano < 0:
+            print("Dano inválido!")
+            return
+        self.__vida = self.__vida - dano
+        if self.__vida < 0:
+            self.__vida = 0
 
+    def curar(self, pontos):
+        if pontos < 0:
+            print("Cura inválida!")
+            return
+        self.__vida = self.__vida + pontos
+        if self.__vida > self.__vida_maxima:
+            self.__vida = self.__vida_maxima
 
+    def atacar(self, alvo):
+        print(self.nome, "ataca", alvo.nome, "causando", self.__forca, "de dano")
+        alvo.receber_dano(self.__forca)
 
-
-def rolar_dano(base)
-    def eh_critico()
-def salvar(guilda, arquivo)
-    def placar(guilda, inimigo, turnos)
+print("Classe criada.")
