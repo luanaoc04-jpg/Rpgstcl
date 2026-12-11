@@ -1,38 +1,68 @@
 #luana escrever aqui embaixo o codigo do menu do jogo
+
+# def cabecalho():
+#     print("=====================")
+#     print("  RPG Só Tem Coca coLa   ")
+#     print("=====================")
+
+# def saudacao(nome):
+#     print("Olá,", nome)
+
+# def ficha(nome, tipo, vida):
+#     print(nome, "—", tipo, "— Vida:", vida)
+
+# ficha("Otto", "Vampiro", 90)
+# ficha("Pucall", "Deus", 500)
+# ficha("Nitta", "Mago", 50)
+
+
+# modificação 
+
+# luana escrever aqui embaixo o codigo do menu do jogo
+from personagem import Personagem
+from guilda import Guilda
+
 def cabecalho():
-    print("=====================")
-    print("  RPG Só Tem Coca coLa   ")
-    print("=====================")
+    print("==========================")
+    print("   RPG Só Tem Coca coLa   ")
+    print("==========================")
 
 def saudacao(nome):
-    print("Olá,", nome)
+    print(f"Olá, {nome}! Bem-vindo(a) ao jogo.\n")
 
-def criar_personagem(numero):
-    print("--- Criando Personagem ---")
-    nome = input("Diga o nome: ")
-    tipo = input("Tipo (ex: Mago, Guerreiro): ")
-    vida = int(input("Quanto de vida?: "))
-    
-    return nome, tipo, vida
+def ficha(personagem):
+    # Adaptado para receber um objeto Personagem diretamente
+    print(f"{personagem.nome} — {personagem.classe} — Vida: {personagem.get_vida()}")
 
-def ficha(nome, tipo, vida):
-    print(nome, "—", tipo, "—", vida)
+# --- Execução Principal do Jogo ---
+if __name__ == "__main__":
+    cabecalho()
+    jogador = input("Digite seu nome de jogador: ")
+    saudacao(jogador)
 
+    # Criando os personagens reais usando a classe Personagem (com força adicionada)
+    otto = Personagem("Otto", "Vampiro", 90, 25)
+    pucall = Personagem("Pucall", "Deus", 500, 80)
+    nitta = Personagem("Nitta", "Mago", 50, 40)
 
-cabecalho()
+    # Exibindo as fichas iniciais usando a função da Luana
+    print("Personagens disponíveis:")
+    ficha(otto)
+    ficha(pucall)
+    ficha(nitta)
+    print()
 
-saudacao("Luana")
-saudacao("Luiz Carlos")
-saudacao("Isabella")
+    # Criando a guilda e adicionando os personagens
+    minha_guilda = Guilda("Os Guardiões da Coca")
+    minha_guilda.adicionar_membro(otto)
+    minha_guilda.adicionar_membro(pucall)
+    minha_guilda.adicionar_membro(nitta)
 
-personagens = []
-for i in range(1, 4):
-    nome_p, tipo_p, vida_p = criar_personagem(i)
-    personagens.append((nome_p, tipo_p, vida_p))
+    # Mostrando o status completo da guilda
+    minha_guilda.listar_membros()
 
-print("=====================")
-print("  FICHAS CADASTRADAS ")
-print("=====================")
-
-for p in personagens:
-    ficha(p[0], p[1], p[2])
+    # Testando a interação de combate e cura
+    nitta.atacar(otto)
+    otto.mostrar()
+    otto.curar(15)
+    otto.mostrar()
