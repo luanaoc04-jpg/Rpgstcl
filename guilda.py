@@ -41,7 +41,29 @@
 
 # print("Classe criada.")
 
-# modificação
+# ///////////////////////////////////// 111111 modificação
+
+# from personagem import Personagem
+
+# class Guilda:
+#     def __init__(self, nome):
+#         self.nome = nome
+#         self.membros = []
+
+#     def adicionar_membro(self, personagem):
+#         if isinstance(personagem, Personagem):
+#             self.membros.append(personagem)
+#             print(f"{personagem.nome} entrou para a guilda {self.nome}!")
+#         else:
+#             print("Erro: apenas objetos do tipo Personagem podem entrar na guilda.")
+
+#     def listar_membros(self):
+#         print(f"\n--- Membros da Guilda: {self.nome} ---")
+#         for membro in self.membros:
+#             membro.mostrar()
+#         print("--------------------------------------\n")
+
+# //////////////////////// 2 modfiiv azida
 
 from personagem import Personagem
 
@@ -53,12 +75,11 @@ class Guilda:
     def adicionar_membro(self, personagem):
         if isinstance(personagem, Personagem):
             self.membros.append(personagem)
-            print(f"{personagem.nome} entrou para a guilda {self.nome}!")
         else:
-            print("Erro: apenas objetos do tipo Personagem podem entrar na guilda.")
+            print("Erro: só Personagem podem entrar na guilda.")
 
     def listar_membros(self):
-        print(f"\n--- Membros da Guilda: {self.nome} ---")
+        print("Os Guri da Guilda: ", self.nome)
         for membro in self.membros:
             membro.mostrar()
-        print("--------------------------------------\n")
+        print("--------------------------------------")

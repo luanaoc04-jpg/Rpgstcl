@@ -16,7 +16,74 @@
 # ficha("Nitta", "Mago", 50)
 
 
-# modificação 
+# ////////////////////////////////////////////////// modificação 1
+
+# # luana escrever aqui embaixo o codigo do menu do jogo
+# from personagem import Personagem
+# from guilda import Guilda
+
+# def cabecalho():
+#     print("==========================")
+#     print("   RPG Só Tem Coca coLa   ")
+#     print("==========================")
+
+# def saudacao(nome):
+#     print(f"Olá, {nome}! Bem-vindo(a) ao jogo.\n")
+
+# def ficha(personagem):
+#     print(f"{personagem.nome} — {personagem.classe} — Vida: {personagem.get_vida()}")
+
+# # --- Execução Principal do Jogo ---
+# if __name__ == "__main__":
+#     cabecalho()
+#     saudacao("Jogador")
+
+#     # Personagens predefinidos
+#     otto = Personagem("Otto", "Vampiro", 90, 25)
+#     pucall = Personagem("Pucall", "Deus", 500, 80)
+#     nitta = Personagem("Nitta", "Mago", 50, 40)
+
+#     # Criando a guilda com todos eles
+#     minha_guilda = Guilda("Os Guardiões da Coca")
+#     minha_guilda.adicionar_membro(otto)
+#     minha_guilda.adicionar_membro(pucall)
+#     minha_guilda.adicionar_membro(nitta)
+
+#     # Menu de escolha
+#     print("\nEscolha o seu personagem:")
+#     print("1 - ", end="")
+#     ficha(otto)
+#     print("2 - ", end="")
+#     ficha(pucall)
+#     print("3 - ", end="")
+#     ficha(nitta)
+
+#     opcao = input("\nDigite o número do personagem desejado (1, 2 ou 3): ")
+
+#     if opcao == "1":
+#         escolhido = otto
+#     elif opcao == "2":
+#         escolhido = pucall
+#     elif opcao == "3":
+#         escolhido = nitta
+#     else:
+#         print("Opção inválida! Selecionando Otto por padrão.")
+#         escolhido = otto
+
+#     print(f"\nVocê escolheu jogar com: {escolhido.nome} ({escolhido.classe})!")
+    
+#     # Mostrando o status da guilda
+#     minha_guilda.listar_membros()
+
+#     # Exemplo de ação com o personagem que você escolheu
+#     if escolhido == otto:
+#         escolhido.atacar(nitta)
+#         nitta.mostrar()
+#     else:
+#         escolhido.atacar(otto)
+#         otto.mostrar()
+
+# ////////////////////////////////////////// modoficaocadsoo 2
 
 # luana escrever aqui embaixo o codigo do menu do jogo
 from personagem import Personagem
@@ -31,38 +98,47 @@ def saudacao(nome):
     print(f"Olá, {nome}! Bem-vindo(a) ao jogo.\n")
 
 def ficha(personagem):
-    # Adaptado para receber um objeto Personagem diretamente
-    print(f"{personagem.nome} — {personagem.classe} — Vida: {personagem.get_vida()}")
+    print(f"{personagem.nome} — {personagem.classe} — Vida: {personagem.get_vida()} — Força: {personagem.get_forca()}")
 
 # --- Execução Principal do Jogo ---
 if __name__ == "__main__":
     cabecalho()
-    jogador = input("Digite seu nome de jogador: ")
-    saudacao(jogador)
+    saudacao("Jogador")
 
-    # Criando os personagens reais usando a classe Personagem (com força adicionada)
+    # Personagens predefinidos
     otto = Personagem("Otto", "Vampiro", 90, 25)
     pucall = Personagem("Pucall", "Deus", 500, 80)
     nitta = Personagem("Nitta", "Mago", 50, 40)
 
-    # Exibindo as fichas iniciais usando a função da Luana
-    print("Personagens disponíveis:")
-    ficha(otto)
-    ficha(pucall)
-    ficha(nitta)
-    print()
-
-    # Criando a guilda e adicionando os personagens
-    minha_guilda = Guilda("Os Guardiões da Coca")
+    # Criando a guilda com todos eles
+    minha_guilda = Guilda("Os GUri")
     minha_guilda.adicionar_membro(otto)
     minha_guilda.adicionar_membro(pucall)
     minha_guilda.adicionar_membro(nitta)
 
-    # Mostrando o status completo da guilda
-    minha_guilda.listar_membros()
+    # Menu de escolha
+    print("Escolha o seu personagem:")
+    print("1 - ", end="")
+    ficha(otto)
+    print("2 - ", end="")
+    ficha(pucall)
+    print("3 - ", end="")
+    ficha(nitta)
 
-    # Testando a interação de combate e cura
-    nitta.atacar(otto)
-    otto.mostrar()
-    otto.curar(15)
-    otto.mostrar()
+    opcao = input("Digite o personagem que você quer escolher (1, 2 ou 3): ")
+
+    if opcao == "1":
+        escolhido = otto
+    elif opcao == "2":
+        escolhido = pucall
+    elif opcao == "3":
+        escolhido = nitta
+    else:
+        print("Opção inválida! Selecionando Pucall ja q ele é um Deus nekkkk.")
+        escolhido = pucall
+
+    print("--- Personagem Escolhido ---")
+    escolhido.mostrar()
+
+    # Mostrando todos os integrantes da guilda
+    minha_guilda.listar_membros()
