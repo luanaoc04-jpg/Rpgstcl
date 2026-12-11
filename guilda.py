@@ -1,4 +1,4 @@
-#luiz escrever aqui o codigo da guilda
+#luiz escrever aqui o codigo da guilda fgfdedr
 
 class Guilda:
     def __init__(self, nome, limite):
